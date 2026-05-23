@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | MindLogic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #000;
+            --surface: #0a0a0a;
+            --border: #262626;
+            --text: #f5f5f5;
+            --muted: #737373;
+            --accent: #10b981;
+            --ig-pink: #e1306c;
+            --ig-orange: #f77737;
+            --ig-purple: #833ab4;
+            --btn-blue: #0095f6;
+            --btn-hover: #1877f2;
+        }
+
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        /* ── Sidebar ── */
+        .sidebar {
+            position: fixed;
+            left: 0; top: 0;
+            width: 244px;
+            height: 100vh;
+            border-right: 1px solid var(--border);
+            padding: 12px 12px 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            background: var(--bg);
+        }
+
+        .brand {
+            display: block;
+            padding: 16px 12px 28px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--ig-pink);
+            background: linear-gradient(90deg, var(--ig-purple), var(--ig-pink), var(--ig-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            border-radius: 12px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .nav-item i { 
+            font-size: 1.55rem; 
+            width: 32px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .nav-item:hover { background: #1a1a1a; }
+        .nav-item.active { font-weight: 700; }
+
+        .logout { color: var(--muted); margin-top: auto; }
+        .logout:hover { color: var(--red); background: rgba(255, 48, 64, 0.05); }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 72px; align-items: center; }
+            .sidebar span, .brand { display: none; }
+            .main { margin-left: 72px; padding: 20px 10px; }
+        }
+
+        /* Main Feed Styles */
+        .main { margin-left: 244px; display: flex; justify-content: center; }
+        .feed { width: 100%; max-width: 630px; padding: 30px 0; }
+        .page-title { font-size: 1.6rem; padding: 0 20px 8px; }
+        .section-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; padding: 20px; }
+
+        /* Notification Item */
+        .notif-item { display: flex; align-items: center; gap: 12px; padding: 10px 20px; transition: background 0.12s; }
+        .notif-item:hover { background: #0f0f0f; }
+
+        .ig-story-ring {
+            width: 56px; height: 56px; border-radius: 50%; padding: 2.5px;
+            background: linear-gradient(45deg, var(--ig-orange), var(--ig-pink), var(--ig-purple));
+        }
+
+        .ig-story-ring .inner {
+            width: 100%; height: 100%; border-radius: 50%; border: 2.5px solid var(--bg);
+            overflow: hidden; background: #1a1a1a; display: flex; align-items: center; justify-content: center;
+        }
+
+        .ig-story-ring .inner img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Buttons Fix: Added display/decoration to ensure links look like buttons */
+        .action-wrap { display: flex; gap: 8px; }
+
+        .btn-follow, .btn-remove {
+            display: inline-block;
+            text-decoration: none;
+            border-radius: 8px;
+            padding: 7px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: inherit;
+            text-align: center;
+        }
+
+        .btn-follow { background: var(--btn-blue); color: #fff; }
+        .btn-follow:hover { background: var(--btn-hover); }
+
+        .btn-remove { background: #1a1a1a; color: var(--text); }
+        .btn-remove:hover { background: #2a2a2a; }
+
+        .btn-status { background: #1a1a1a; color: var(--muted); padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 72px; align-items: center; }
+            .sidebar span, .brand { display: none; }
+            .main { margin-left: 72px; }
+        }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <a href="#" class="brand">MINDLOGIC</a>
+    <nav>
+        <a href="/myapp/userhome/" class="nav-item"><i class="bi bi-house-door"></i><span>Home</span></a>
+        <a href="/myapp/view_other_user/" class="nav-item"><i class="bi bi-search"></i><span>Search</span></a>
+        <a href="/myapp/view_post/" class="nav-item"><i class="bi bi-plus-square"></i><span>Create</span></a>
+        <a href="/myapp/view_profile/" class="nav-item"><i class="bi bi-person-circle"></i><span>Profile</span></a>
+        <a href="/myapp/view_my_requests/" class="nav-item active"><i class="bi bi-bell-fill"></i><span>Notifications</span></a>
+        <a href="/myapp/view_reply/" class="nav-item"><i class="bi bi-exclamation-triangle"></i><span>Complaints</span></a>
+        <a href="/myapp/view_feedback_user/" class="nav-item"><i class="bi bi-star"></i><span>Rating</span></a>
+        <a href="/myapp/user_change_paasword/" class="nav-item"><i class="bi bi-key"></i><span>Change Password</span></a>
+    </nav>
+    <a href="/myapp/logout/" class="nav-item logout"><i class="bi bi-box-arrow-left" style="color:red" ></i><span>Logout</span></a>
+</aside>
+
+<main class="main">
+    <div class="feed">
+        <h1 class="page-title">Notifications</h1>
+
+        <p class="section-label">Received Requests</p>
+        {% for req in received_requests %}
+        <div class="notif-item">
+            <div class="ig-story-ring">
+                <div class="inner">
+                    {% if req.FROM.photo %}<img src="{{ req.FROM.photo.url }}">{% else %}<span style="color:white;">{{ req.FROM.name|slice:":1" }}</span>{% endif %}
+                </div>
+            </div>
+
+            <div style="flex: 1; margin-left: 10px;">
+                <span style="font-weight:600;">{{ req.FROM.name }}</span> sent a request.
+                <div style="color: var(--muted); font-size: 0.8rem;">{{ req.date|timesince }} ago</div>
+            </div>
+
+            <div class="action-wrap">
+                {% if req.status == 'pending' %}
+                    <a href="/myapp/accept_request/{{ req.id }}/" class="btn-follow">Confirm</a>
+                    <a href="/myapp/reject_request/{{ req.id }}/" class="btn-remove">Delete</a>
+                {% else %}
+                    <span class="btn-status">{{ req.status|capfirst }}</span>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p style="padding: 20px; color: var(--muted);">No new requests.</p>
+        {% endfor %}
+
+        <p class="section-label" style="margin-top: 30px;">Sent by You</p>
+        {% for req in sent_requests %}
+        <div class="notif-item">
+            <div class="ig-story-ring" style="background: var(--border);">
+                <div class="inner">
+                    {% if req.TO.photo %}<img src="{{ req.TO.photo.url }}">{% else %}<span style="color:white;">{{ req.TO.name|slice:":1" }}</span>{% endif %}
+                </div>
+            </div>
+            <div style="flex: 1; margin-left: 10px;">
+                <span>Request to <b>{{ req.TO.name }}</b></span>
+            </div>
+            <div class="action-wrap">
+                <span class="btn-status">{{ req.status|capfirst }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+</body>
+</html>

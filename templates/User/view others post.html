@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindLogic | Discover</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #000;
+            --surface: #0a0a0a;
+            --border: #262626;
+            --text: #f5f5f5;
+            --muted: #737373;
+            --btn-blue: #0095f6;
+            --ig-pink: #e1306c;
+            --ig-orange: #f77737;
+            --ig-purple: #833ab4;
+            --red: #ff3040;
+        }
+
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            position: fixed;
+            left: 0; top: 0;
+            width: 244px;
+            height: 100vh;
+            border-right: 1px solid var(--border);
+            padding: 12px 12px 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            background: var(--bg);
+        }
+
+        .brand {
+            display: block;
+            padding: 16px 12px 28px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--ig-pink);
+            background: linear-gradient(90deg, var(--ig-purple), var(--ig-pink), var(--ig-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            border-radius: 12px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .nav-item i { 
+            font-size: 1.55rem; 
+            width: 32px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .nav-item:hover { background: #1a1a1a; }
+        .nav-item.active { font-weight: 700; }
+
+        .logout { color: var(--muted); margin-top: auto; }
+        .logout:hover { color: var(--red); background: rgba(255, 48, 64, 0.05); }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 72px; align-items: center; }
+            .sidebar span, .brand { display: none; }
+            .main { margin-left: 72px; padding: 20px 10px; }
+        }
+
+        /* Main Layout */
+        .main {
+            margin-left: 244px;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .feed-column { width: 100%; max-width: 470px; }
+
+        /* Post Card */
+        .post-card {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 4px;
+        }
+
+        .post-user { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+
+        .av-small {
+            width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+            object-fit: cover;
+        }
+
+        .user-meta .uname { font-size: 0.9rem; font-weight: 600; color: #fff; }
+        .user-meta .date { font-size: 0.75rem; color: var(--muted); }
+
+        .post-content {
+            width: 100%; border-radius: 4px; border: 1px solid var(--border);
+            overflow: hidden; background: #050505;
+        }
+
+        .post-content img { width: 100%; display: block; max-height: 585px; object-fit: contain; }
+
+        .post-actions { display: flex; align-items: center; gap: 8px; padding: 12px 0 8px; }
+
+        .act-btn {
+            background: none; border: none; color: var(--text); cursor: pointer;
+            padding: 6px; font-size: 1.5rem; display: flex; align-items: center;
+            transition: 0.15s; text-decoration: none;
+        }
+        .act-btn:hover { transform: scale(1.1); }
+
+        .post-info { padding: 0 4px; }
+        .caption { font-size: 0.92rem; line-height: 1.5; color: #eee; }
+        .caption b { color: #fff; margin-right: 6px; }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <a href="#" class="brand">MINDLOGIC</a>
+    <nav>
+        <a href="/myapp/userhome/" class="nav-item"><i class="bi bi-house-door"></i><span>Home</span></a>
+        <a href="/myapp/view_other_user/" class="nav-item active"><i class="bi bi-search-fill"></i><span>Search</span></a>
+        <a href="/myapp/view_post/" class="nav-item"><i class="bi bi-plus-square"></i><span>Create</span></a>
+        <a href="/myapp/view_profile/" class="nav-item"><i class="bi bi-person-circle"></i><span>Profile</span></a>
+        <a href="/myapp/view_my_requests/" class="nav-item"><i class="bi bi-bell"></i><span>Notifications</span></a>
+        <a href="/myapp/view_reply/" class="nav-item"><i class="bi bi-exclamation-triangle"></i><span>Complaints</span></a>
+        <a href="/myapp/view_feedback_user/" class="nav-item"><i class="bi bi-star"></i><span>Rating</span></a>
+        <a href="/myapp/user_change_paasword/" class="nav-item"><i class="bi bi-key"></i><span>Change Password</span></a>
+    </nav>
+    <a href="/myapp/logout/" class="nav-item logout"><i class="bi bi-box-arrow-left" style="color:red" ></i><span>Logout</span></a>
+</aside>
+
+<main class="main">
+    <div class="feed-column">
+        <h3 style="margin-bottom: 24px; font-weight: 700;">Discover Posts</h3>
+        
+        {% for i in data %}
+        <div class="post-card">
+            <div class="post-header">
+                <a href="/myapp/view_other_users_profile/{{ i.USER.id }}" class="post-user">
+                    <img src="{{ i.USER.photo.url }}" class="av-small">
+                    <div class="user-meta">
+                        <div class="uname">{{ i.USER.name }}</div>
+                        <div class="date">{{ i.date|date:"F d" }}</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="post-content">
+                <img src="{{ i.post.url }}" loading="lazy">
+            </div>
+
+            <div class="post-actions">
+                <a href="/myapp/like_post/{{ i.id }}" class="act-btn">
+                    {% if i.user_has_liked %}
+                        <i class="bi bi-heart-fill" style="color: var(--red);"></i>
+                    {% else %}
+                        <i class="bi bi-heart"></i>
+                    {% endif %}
+                </a>
+                <a href="/myapp/view_comments/{{ i.id }}" class="act-btn">
+                    <i class="bi bi-chat"></i>
+                </a>
+            </div>
+
+            <div class="post-info">
+                <p class="caption"><b>{{ i.USER.name }}</b>{{ i.caption }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div style="text-align: center; margin-top: 100px;">
+            <i class="bi bi-images" style="font-size: 3rem; color: var(--border);"></i>
+            <p style="color: var(--muted); margin-top: 16px;">No posts found from others.</p>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+</body>
+</html>

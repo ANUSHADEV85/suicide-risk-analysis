@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindLogic | Create Post</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #000;
+            --border: #262626;
+            --surface: #1a1a1a;
+            --text: #f5f5f5;
+            --muted: #737373;
+            --btn-blue: #0095f6;
+            --btn-hover: #1877f2;
+            --ig-pink: #e1306c;
+            --ig-orange: #f77737;
+            --ig-purple: #833ab4;
+        }
+
+        body {
+            font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            position: fixed;
+            left: 0; top: 0;
+            width: 244px;
+            height: 100vh;
+            border-right: 1px solid var(--border);
+            padding: 12px 12px 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            background: var(--bg);
+        }
+
+        .brand {
+            display: block;
+            padding: 16px 12px 28px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--ig-pink);
+            background: linear-gradient(90deg, var(--ig-purple), var(--ig-pink), var(--ig-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            border-radius: 12px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .nav-item i { 
+            font-size: 1.55rem; 
+            width: 32px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .nav-item:hover { background: #1a1a1a; }
+        .nav-item.active { font-weight: 700; }
+
+        .logout { color: var(--muted); margin-top: auto; }
+        .logout:hover { color: var(--red); background: rgba(255, 48, 64, 0.05); }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 72px; align-items: center; }
+            .sidebar span, .brand { display: none; }
+            .main { margin-left: 72px; padding: 20px 10px; }
+        }
+
+        /* ── Main ── */
+        .main {
+            margin-left: 244px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+        }
+
+        /* ── Create Box ── */
+        .create-box {
+            width: 100%;
+            max-width: 940px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: fadeUp 0.25s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .create-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-close {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            transition: background 0.15s;
+            text-decoration: none;
+        }
+        .header-close:hover { background: var(--surface); color: var(--text); }
+
+        .header-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .btn-share {
+            background: var(--btn-blue);
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 7px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .btn-share:hover { background: var(--btn-hover); transform: scale(1.02); }
+        .btn-share:active { transform: scale(0.98); }
+
+        /* Body */
+        .create-body {
+            display: flex;
+            min-height: 520px;
+        }
+
+        /* Upload Side */
+        .upload-side {
+            flex: 1.1;
+            background: #050505;
+            border-right: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 520px;
+            overflow: hidden;
+        }
+
+        .upload-prompt {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .upload-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--surface);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+
+        .upload-icon i { font-size: 2.2rem; color: var(--text); }
+
+        .upload-title {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: var(--text);
+        }
+
+        .upload-sub {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .btn-select-from-device {
+            background: var(--btn-blue);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 8px;
+            transition: background 0.15s;
+        }
+        .btn-select-from-device:hover { background: var(--btn-hover); }
+
+        /* Drag-over state */
+        .upload-side.drag-over { background: #0a0a0a; outline: 2px dashed var(--muted); outline-offset: -12px; }
+
+        #img-preview {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            top: 0; left: 0;
+        }
+
+        /* Caption Side */
+        .caption-side {
+            flex: 0.9;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+        }
+
+        /* User row */
+        .user-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+        }
+
+        .poster-ring {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(45deg, var(--ig-orange), var(--ig-pink), var(--ig-purple));
+            flex-shrink: 0;
+        }
+
+        .poster-ring .ring-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--bg);
+            overflow: hidden;
+        }
+
+        .poster-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .poster-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        /* Caption textarea */
+        .caption-textarea {
+            flex: 1;
+            width: 100%;
+            background: none;
+            border: none;
+            outline: none;
+            resize: none;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-family: inherit;
+            padding: 4px 16px 16px;
+            line-height: 1.6;
+        }
+        .caption-textarea::placeholder { color: var(--muted); }
+
+        /* Char count */
+        .char-row {
+            display: flex;
+            justify-content: flex-end;
+            padding: 0 16px 8px;
+        }
+        .char-count { font-size: 0.75rem; color: var(--muted); }
+
+        /* Meta rows */
+        .meta-divider { border-top: 1px solid var(--border); }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .meta-row:hover { background: #0a0a0a; }
+
+        .meta-label { font-size: 0.9rem; color: var(--text); }
+        .meta-icon { color: var(--muted); font-size: 1rem; }
+
+        /* Accessibility toggle note */
+        .meta-note {
+            font-size: 0.78rem;
+            color: var(--muted);
+            padding: 10px 16px;
+            line-height: 1.5;
+        }
+
+        /* ── Mobile ── */
+        @media (max-width: 900px) {
+            .create-body { flex-direction: column; }
+            .upload-side { border-right: none; border-bottom: 1px solid var(--border); min-height: 340px; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 72px; align-items: center; }
+            .sidebar span, .brand { display: none; }
+            .main { margin-left: 72px; padding: 20px 10px; }
+        }
+
+        @media (min-width: 769px) {
+            .main { margin-left: 244px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Sidebar ── -->
+<aside class="sidebar">
+    <a href="#" class="brand">MINDLOGIC</a>
+    <nav>
+        <a href="/myapp/userhome/" class="nav-item"><i class="bi bi-house-door"></i><span>Home</span></a>
+        <a href="/myapp/view_other_user/" class="nav-item"><i class="bi bi-search"></i><span>Search</span></a>
+        <a href="/myapp/view_post/" class="nav-item active"><i class="bi bi-plus-square-fill"></i><span>Create</span></a>
+        <a href="/myapp/view_profile/" class="nav-item"><i class="bi bi-person-circle"></i><span>Profile</span></a>
+        <a href="/myapp/view_my_requests/" class="nav-item"><i class="bi bi-bell"></i><span>Notifications</span></a>
+        <a href="/myapp/view_reply/" class="nav-item"><i class="bi bi-exclamation-triangle"></i><span>Complaints</span></a>
+        <a href="/myapp/view_feedback_user/" class="nav-item"><i class="bi bi-star"></i><span>Rating</span></a>
+        <a href="/myapp/user_change_paasword/" class="nav-item"><i class="bi bi-key"></i><span>Change Password</span></a>
+    </nav>
+    <a href="/myapp/logout/" class="nav-item logout"><i class="bi bi-box-arrow-left" style="color:red" ></i><span>Logout</span></a>
+</aside>
+
+<!-- ── Main ── -->
+<main class="main">
+    <form action="" method="post" enctype="multipart/form-data" class="create-box">
+        {% csrf_token %}
+
+        <!-- Header -->
+        <div class="create-header">
+            <a href="/myapp/view_post/" class="header-close"><i class="bi bi-x-lg"></i></a>
+            <span class="header-title">Create new post</span>
+            <button type="submit" class="btn-share">Share</button>
+        </div>
+
+        <!-- Body -->
+        <div class="create-body">
+
+            <!-- Upload area -->
+            <div class="upload-side" id="drop-zone">
+                <div class="upload-prompt" id="upload-prompt">
+                    <div class="upload-icon">
+                        <i class="bi bi-image"></i>
+                    </div>
+                    <p class="upload-title">Drag photos and videos here</p>
+                    <p class="upload-sub">Share moments as posts</p>
+                    <input type="file" name="post" id="post" style="display:none;" required accept="image/*,video/*" onchange="showPreview(event)">
+                    <label for="post" class="btn-select-from-device">Select from device</label>
+                </div>
+                <img id="img-preview" alt="Preview">
+            </div>
+
+            <!-- Caption area -->
+            <div class="caption-side">
+
+                <div class="user-row">
+                    <div class="poster-ring">
+                        <div class="ring-inner">
+                            <img src="{{ data.image.url }}" alt="{{ data.name }}">
+                        </div>
+                    </div>
+                    <span class="poster-name">{{ data.name }}</span>
+                </div>
+
+                <textarea
+                    name="caption"
+                    id="caption"
+                    class="caption-textarea"
+                    placeholder="Write a caption…"
+                    maxlength="2200"
+                    required
+                    oninput="updateCount(this)"
+                ></textarea>
+
+                <div class="char-row">
+                    <span class="char-count" id="char-count">0 / 2,200</span>
+                </div>
+
+                <div class="meta-divider"></div>
+
+                <!--<div class="meta-row">-->
+                    <!--<span class="meta-label">Add location</span>-->
+                    <!--<i class="bi bi-geo-alt meta-icon"></i>-->
+                <!--</div>-->
+
+                <!--<div class="meta-row">-->
+                    <!--<span class="meta-label">Accessibility</span>-->
+                    <!--<i class="bi bi-chevron-down meta-icon"></i>-->
+                <!--</div>-->
+
+                <!--<div class="meta-row" style="border-bottom:none;">-->
+                    <!--<span class="meta-label">Advanced settings</span>-->
+                    <!--<i class="bi bi-chevron-down meta-icon"></i>-->
+                <!--</div>-->
+
+            </div>
+        </div>
+    </form>
+</main>
+
+<script>
+    function showPreview(event) {
+        if (event.target.files.length > 0) {
+            const src = URL.createObjectURL(event.target.files[0]);
+            const preview = document.getElementById('img-preview');
+            const prompt  = document.getElementById('upload-prompt');
+            preview.src = src;
+            preview.style.display = 'block';
+            prompt.style.display  = 'none';
+        }
+    }
+
+    function updateCount(el) {
+        const count = el.value.length;
+        document.getElementById('char-count').textContent =
+            count.toLocaleString() + ' / 2,200';
+    }
+
+    // Drag-and-drop
+    const dropZone = document.getElementById('drop-zone');
+
+    dropZone.addEventListener('dragover', e => {
+        e.preventDefault();
+        dropZone.classList.add('drag-over');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('drag-over');
+    });
+
+    dropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        const file = e.dataTransfer.files[0];
+        if (file) {
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            document.getElementById('post').files = dt.files;
+            showPreview({ target: { files: [file] } });
+        }
+    });
+</script>
+
+</body>
+</html>

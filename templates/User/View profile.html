@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindLogic | Profile</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #000;
+            --border: #262626;
+            --surface: #111;
+            --surface2: #1a1a1a;
+            --text: #f5f5f5;
+            --muted: #737373;
+            --btn-blue: #0095f6;
+            --btn-hover: #1877f2;
+            --ig-pink: #e1306c;
+            --ig-orange: #f77737;
+            --ig-purple: #833ab4;
+            --red: #ff3040;
+        }
+
+        body {
+            font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            position: fixed;
+            left: 0; top: 0;
+            width: 244px;
+            height: 100vh;
+            border-right: 1px solid var(--border);
+            padding: 12px 12px 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            background: var(--bg);
+        }
+
+        .brand {
+            display: block;
+            padding: 16px 12px 28px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--ig-pink);
+            background: linear-gradient(90deg, var(--ig-purple), var(--ig-pink), var(--ig-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            border-radius: 12px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .nav-item i { 
+            font-size: 1.55rem; 
+            width: 32px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .nav-item:hover { background: #1a1a1a; }
+        .nav-item.active { font-weight: 700; }
+
+        .logout { color: var(--muted); margin-top: auto; }
+        .logout:hover { color: var(--red); background: rgba(255, 48, 64, 0.05); }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 72px; align-items: center; }
+            .sidebar span, .brand { display: none; }
+            .main { margin-left: 72px; padding: 20px 10px; }
+        }
+
+        /* ── Main ── */
+        .main {
+            margin-left: 244px;
+            padding: 40px 40px 60px;
+            max-width: 980px;
+        }
+
+        /* ── Profile Header ── */
+        .profile-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 60px;
+            padding-bottom: 36px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 36px;
+        }
+
+        .avatar-wrap { flex-shrink: 0; }
+
+        .avatar-ring {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(45deg, var(--ig-orange), var(--ig-pink), var(--ig-purple));
+        }
+
+        .avatar-ring .ring-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid var(--bg);
+            overflow: hidden;
+        }
+
+        .avatar-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .profile-info { flex: 1; }
+
+        .name-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .profile-username {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            color: #fff;
+        }
+
+        .btn-edit-profile {
+            background: var(--surface2);
+            color: var(--text);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-edit-profile:hover { background: #242424; color: #fff; }
+
+        .btn-icon {
+            background: var(--surface2);
+            color: var(--text);
+            border: none;
+            border-radius: 8px;
+            width: 36px; height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.15s;
+            text-decoration: none;
+        }
+        .btn-icon:hover { background: #242424; }
+
+        /* ── Stats Row ── */
+        .stats-row {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 22px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1px;
+            cursor: default;
+        }
+
+        .stat-number {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        /* Bio */
+        .bio-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .bio-text {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* ── Info Cards ── */
+        .info-section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .info-card:hover { border-color: #3a3a3a; transform: translateY(-2px); }
+
+        .info-icon-wrap {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: var(--surface2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            color: var(--text);
+        }
+
+        .info-text { flex: 1; min-width: 0; }
+
+        .info-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block;
+        }
+
+        /* ── Tab Bar ── */
+        .posts-tab-bar {
+            display: flex;
+            border-top: 1px solid var(--border);
+            margin-bottom: 3px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 14px 0;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+            border-top: 2px solid transparent;
+            margin-top: -1px;
+            transition: color 0.15s, border-color 0.15s;
+            text-decoration: none;
+        }
+
+        .tab-btn.active { color: #fff; border-top-color: #fff; }
+        .tab-btn:hover:not(.active) { color: #a8a8a8; }
+
+        /* ── Posts Grid ── */
+        .post-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px;
+        }
+
+        .grid-item {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: var(--surface2);
+            cursor: pointer;
+            animation: fadeIn 0.3s ease both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        .grid-item:nth-child(1)  { animation-delay: 0.02s; }
+        .grid-item:nth-child(2)  { animation-delay: 0.05s; }
+        .grid-item:nth-child(3)  { animation-delay: 0.08s; }
+        .grid-item:nth-child(4)  { animation-delay: 0.11s; }
+        .grid-item:nth-child(5)  { animation-delay: 0.14s; }
+        .grid-item:nth-child(6)  { animation-delay: 0.17s; }
+        .grid-item:nth-child(7)  { animation-delay: 0.20s; }
+        .grid-item:nth-child(8)  { animation-delay: 0.23s; }
+        .grid-item:nth-child(9)  { animation-delay: 0.26s; }
+
+        .grid-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .grid-item:hover img { transform: scale(1.05); }
+
+        /* Always-visible mini stats bar */
+        .stats-bar {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            display: flex;
+            gap: 12px;
+            padding: 20px 8px 7px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            z-index: 2;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .grid-item:hover .stats-bar { opacity: 0; }
+
+        .mini-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        }
+
+        .mini-stat i { font-size: 0.72rem; }
+        .mini-stat .bi-heart-fill { color: var(--red); }
+
+        /* Hover overlay */
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            z-index: 3;
+        }
+
+        .grid-item:hover .grid-overlay { opacity: 1; }
+
+        .overlay-stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .overlay-stat i { font-size: 1.1rem; }
+
+        /* No-image placeholder */
+        .no-img {
+            width: 100%; height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 2rem;
+        }
+
+        /* ── Empty state ── */
+        .empty-posts {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 70px 20px;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .empty-posts strong { color: #fff; font-size: 1.15rem; display: block; }
+        .empty-posts p { color: var(--muted); font-size: 0.88rem; }
+
+        .btn-share-first {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--btn-blue);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 6px;
+            transition: background 0.15s;
+        }
+        .btn-share-first:hover { background: var(--btn-hover); color: #fff; }
+
+        /* ── Mobile ── */
+        @media (max-width: 900px) {
+            .profile-header { flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+            .name-row { justify-content: center; }
+            .stats-row { justify-content: center; }
+            .info-grid { grid-template-columns: 1fr; }
+            .stat-item { align-items: center; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 72px; align-items: center; }
+            .sidebar span, .brand { display: none; }
+            .main { margin-left: 72px; padding: 24px 14px 40px; }
+            .post-grid { gap: 2px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Sidebar ── -->
+<aside class="sidebar">
+    <a href="#" class="brand">MINDLOGIC</a>
+    <nav>
+        <a href="/myapp/userhome/" class="nav-item"><i class="bi bi-house-door"></i><span>Home</span></a>
+        <a href="/myapp/view_other_user/" class="nav-item"><i class="bi bi-search"></i><span>Search</span></a>
+        <a href="/myapp/view_post/" class="nav-item"><i class="bi bi-plus-square"></i><span>Create</span></a>
+        <a href="/myapp/view_profile/" class="nav-item"><i class="bi bi-person-circle"></i><span>Profile</span></a>
+        <a href="/myapp/view_my_requests/" class="nav-item"><i class="bi bi-bell"></i><span>Notifications</span></a>
+        <a href="/myapp/view_reply/" class="nav-item"><i class="bi bi-exclamation-triangle"></i><span>Complaints</span></a>
+        <a href="/myapp/view_feedback_user/" class="nav-item"><i class="bi bi-star"></i><span>Rating</span></a>
+        <a href="/myapp/user_change_paasword/" class="nav-item"><i class="bi bi-key"></i><span>Change Password</span></a>
+    </nav>
+    <a href="/myapp/logout/" class="nav-item logout"><i class="bi bi-box-arrow-left" style="color:red" ></i><span>Logout</span></a>
+</aside>
+
+<!-- ── Main ── -->
+<main class="main">
+
+    <!-- ── Profile Header ── -->
+    <div class="profile-header">
+
+        <div class="avatar-wrap">
+            <div class="avatar-ring">
+                <div class="ring-inner">
+                    <img src="{{ data.photo.url }}" alt="{{ data.name }}">
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-info">
+
+            <div class="name-row">
+                <h2 class="profile-username">{{ data.name }}</h2>
+                <a href="/myapp/edit_profile/" class="btn-edit-profile">Edit profile</a>
+                <a href="/myapp/edit_profile/" class="btn-icon" title="Settings">
+                    <i class="bi bi-gear"></i>
+                </a>
+            </div>
+
+            <!-- Stats: posts / followers / following -->
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-number">{{ posts|length }}</span>
+                    <span class="stat-label">posts</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">{{ followers_count }}</span>
+                    <span class="stat-label">followers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">{{ following_count }}</span>
+                    <span class="stat-label">following</span>
+                </div>
+            </div>
+
+            <div>
+                <span class="bio-name">{{ data.name }}</span>
+                <p class="bio-text">MindLogic user · sharing ideas &amp; moments</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── Account Details ── -->
+    <p class="info-section-title">Account details</p>
+    <div class="info-grid">
+
+        <div class="info-card">
+            <div class="info-icon-wrap"><i class="bi bi-envelope"></i></div>
+            <div class="info-text">
+                <span class="info-label">Email</span>
+                <span class="info-value">{{ data.email }}</span>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon-wrap"><i class="bi bi-telephone"></i></div>
+            <div class="info-text">
+                <span class="info-label">Phone</span>
+                <span class="info-value">{{ data.phone }}</span>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon-wrap"><i class="bi bi-geo-alt"></i></div>
+            <div class="info-text">
+                <span class="info-label">Location</span>
+                <span class="info-value">{{ data.place }}</span>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon-wrap"><i class="bi bi-people"></i></div>
+            <div class="info-text">
+                <span class="info-label">Followers</span>
+                <span class="info-value">{{ followers_count }} followers · {{ following_count }} following</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── Tab Bar ── -->
+    <div class="posts-tab-bar">
+        <a href="#posts" class="tab-btn active">
+            <i class="bi bi-grid-3x3"></i> Posts
+        </a>
+    </div>
+
+    <!-- ── Posts Grid ── -->
+    <div class="post-grid" id="posts">
+        {% for post in posts %}
+        <div class="grid-item">
+
+            {% if post.post %}
+                <img src="{{ post.post.url }}" alt="Post">
+            {% else %}
+                <div class="no-img"><i class="bi bi-image"></i></div>
+            {% endif %}
+
+            <!-- Always-visible mini stats -->
+            <div class="stats-bar">
+                <span class="mini-stat">
+                    <i class="bi bi-heart-fill"></i>
+                    {{ post.likes_count }}
+                </span>
+                <span class="mini-stat">
+                    <i class="bi bi-chat-fill"></i>
+                    {{ post.comments_count }}
+                </span>
+            </div>
+
+            <!-- Hover overlay -->
+            <div class="grid-overlay">
+                <span class="overlay-stat">
+                    <i class="bi bi-heart-fill" style="color:var(--red);"></i>
+                    {{ post.likes_count }}
+                </span>
+                <span class="overlay-stat">
+                    <i class="bi bi-chat-fill"></i>
+                    {{ post.comments_count }}
+                </span>
+            </div>
+
+        </div>
+        {% empty %}
+        <div class="empty-posts">
+            <div class="empty-icon"><i class="bi bi-camera"></i></div>
+            <strong>No posts yet</strong>
+            <p>When you share photos, they'll appear on your profile.</p>
+            <a href="/myapp/add_post/" class="btn-share-first">
+                <i class="bi bi-plus-lg"></i> Share your first photo
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+</main>
+
+</body>
+</html>

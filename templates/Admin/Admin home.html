@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindLogic | Admin Overview</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+
+
+    <style>
+        :root {
+            --primary-emerald: #10b981;
+            --deep-obsidian: #020617;
+            --card-glass: rgba(15, 23, 42, 0.6);
+            --border-glow: rgba(16, 185, 129, 0.15);
+            --text-silver: #94a3b8;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--deep-obsidian);
+            color: #ffffff;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 244px;
+            height: 100vh;
+            border-right: 1px solid var(--border-glow);
+            padding: 12px 12px 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            background: rgba(1, 2, 10, 0.95);
+        }
+
+        .brand {
+            display: block;
+            padding: 16px 12px 28px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--primary-emerald);
+            background: linear-gradient(90deg, var(--primary-emerald), #34d399, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            border-radius: 12px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .nav-item i {
+            font-size: 1.5rem;
+            width: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-item:hover {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .nav-item.active {
+            font-weight: 700;
+            color: var(--primary-emerald);
+        }
+
+        .logout {
+            color: #ff4b5c;
+            margin-top: auto;
+        }
+
+        .logout:hover {
+            color: #ff3040;
+            background: rgba(255, 48, 64, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 72px;
+                align-items: center;
+            }
+
+            .sidebar span,
+            .brand {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 72px;
+                padding: 20px;
+            }
+        }
+
+        /* Content Area */
+        .main-content {
+            margin-left: 244px;
+            padding: 40px 50px;
+        }
+
+        .header-section {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 72px;
+                align-items: center;
+            }
+
+            .sidebar span,
+            .brand {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 72px;
+                padding: 20px;
+            }
+        }
+
+        /* Database Count Section */
+        .db-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .stat-box {
+            background: rgba(16, 185, 129, 0.03);
+            border: 1px solid var(--border-glow);
+            padding: 30px;
+            border-radius: 24px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        .stat-box .count {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--primary-emerald);
+            display: block;
+        }
+
+        .stat-box .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffffff;
+            margin-top: 10px;
+        }
+
+        /* Feature Sections */
+        .section-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glow);
+            border-radius: 28px;
+            padding: 35px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            letter-spacing: -0.02em;
+        }
+
+        /* Custom Form Control */
+        .form-control-custom {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-glow);
+            color: white;
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 0.9rem;
+        }
+
+        .form-control-custom:focus {
+            background: rgba(0, 0, 0, 0.5);
+            border-color: var(--primary-emerald);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+            color: white;
+        }
+
+        .btn-update {
+            background: var(--primary-emerald);
+            color: var(--deep-obsidian);
+            font-weight: 600;
+            border-radius: 14px;
+            padding: 14px;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-update:hover {
+            background: #34d399;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <a href="#" class="brand">MINDLOGIC</a>
+        <nav>
+            <a href="/myapp/adminhome/" class="nav-item active"><i
+                    class="bi bi-grid-1x2-fill"></i><span>Overview</span></a>
+            <a href="/myapp/view_user/" class="nav-item"><i class="bi bi-people"></i><span>Users</span></a>
+            <a href="/myapp/view_posts_admin/" class="nav-item"><i
+                    class="bi bi-shield-exclamation"></i><span>Assessment</span></a>
+            <a href="/myapp/change_password/" class="nav-item"><i class="bi bi-key"></i><span>Security</span></a>
+            <a href="/myapp/View_complaints/" class="nav-item"><i
+                    class="bi bi-exclamation-octagon"></i><span>Complaints</span></a>
+            <a href="/myapp/Feedback/" class="nav-item"><i class="bi bi-chat-heart"></i><span>Feedback</span></a>
+        </nav>
+        <a href="/myapp/login_get/" class="nav-item logout"><i class="bi bi-box-arrow-left"
+                style="color:red"></i><span>Logout</span></a>
+    </aside>
+
+    <div class="main-content">
+        <div class="header-section">
+            <h2 id="overview" class="m-0">System Metrics</h2>
+        </div>
+        <div class="db-overview">
+            <div class="stat-box">
+                <span class="count">{{ user_count }}</span>
+                <span class="label">Total Users</span>
+            </div>
+            <div class="stat-box">
+                <span class="count">{{ complaint_count }}</span>
+                <span class="label">Total Complaints</span>
+            </div>
+            <div class="stat-box">
+                <span class="count">{{ feedback_count }}</span>
+                <span class="label">Feedback Nodes</span>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
